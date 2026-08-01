@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet & Co. | حلويات فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fffbf9;
+      --text-main: #2c221e;
+      --text-muted: #8c7a73;
+      --accent: #2c221e;
+      --border: #f0e6e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .announcement-bar {
+      background-color: #3b2a22;
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 0;
+      letter-spacing: 1px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg-color);
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      border-color: var(--text-main);
+      border-radius: 4px;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      height: 70vh;
+      background: url("c1.jpg") center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      padding: 0 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 40px;
+      font-weight: 300;
+      margin-bottom: 15px;
+      letter-spacing: 1px;
+    }
+
+    .btn-shop {
+      display: inline-block;
+      background: #fff;
+      color: #000;
+      padding: 12px 35px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-radius: 0;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .btn-shop:hover {
+      background: #3b2a22;
+      color: #fff;
+    }
+
+    .categories-section {
+      max-width: 1400px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 40px;
+      letter-spacing: 1px;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      position: relative;
+      height: 400px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .cat-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .cat-name {
+      position: absolute;
+      bottom: 25px;
+      left: 25px;
+      background: #fff;
+      padding: 10px 25px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: var(--text-main);
+    }
+
+    .products-section {
+      max-width: 1400px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .product-item {
+      cursor: pointer;
+    }
+
+    .product-img-box {
+      position: relative;
+      background: #f4eee9;
+      height: 380px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.3s;
+    }
+
+    .product-details {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .product-title {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-main);
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 40px 30px;
+      margin-top: 80px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .cat-grid, .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement-bar">توصيل ألذ الحلويات والكيك الطازج لكافة مناطق المدينة 🍰</div>
+
+  <header>
+    <a href="#" class="logo">SWEET & CO.</a>
+    <nav class="nav-links">
+      <a href="#shop">الشوكولاتة الفاخرة</a>
+      <a href="#shop">الكيك والجاتوه</a>
+      <a href="#shop">التصاميم الخاصة</a>
+    </nav>
+    <div class="header-icons">
+      <span>🔍</span>
+      <span>🛒</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>لذة تصنع يومك</h1>
+      <a href="#shop" class="btn-shop">تصفح القائمة</a>
+    </div>
+  </section>
+
+  <section class="categories-section">
+    <h2 class="section-title">تشكيلاتنا المميزة</h2>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="c2.jpg" alt="كريب الشوكولاتة">
+        <div class="cat-name">تشيز كيك الكرز</div>
+      </div>
+      <div class="cat-card">
+        <img src="c3.jpg" alt="تشيز كيك التوت">
+        <div class="cat-name">تشيز كيك التوت</div>
+      </div>
+      <div class="cat-card">
+        <img src="c4.jpg" alt="تشيز كيك الكرز">
+        <div class="cat-name">كريب الشوكولاتة الفاخر</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products-section" id="shop">
+    <h2 class="section-title">الأكثر طلباً</h2>
+    <div class="products-grid">
+      
+      <div class="product-item">
+        <div class="product-img-box">
+          <img src="c5.jpg" alt="كيكة الزهور">
+        </div>
+        <div class="product-details">
+          <div class="product-title">رولات الكريب بالشوكولاتة</div>
+          <div class="product-price">50 شيكل</div>
+        </div>
+      </div>
+
+      <div class="product-item">
+        <div class="product-img-box">
+          <img src="c6.jpg" alt="كيكة البرتقال">
+        </div>
+        <div class="product-details">
+          <div class="product-title">كب كيك التوت والاوريو</div>
+          <div class="product-price">60 شيكل</div>
+        </div>
+      </div>
+
+      <div class="product-item">
+        <div class="product-img-box">
+          <img src="c7.jpg" alt="كب كيك">
+        </div>
+        <div class="product-details">
+          <div class="product-title">كيكة البرتقال</div>
+          <div class="product-price">120 شيكل</div>
+        </div>
+      </div>
+
+      <div class="product-item">
+        <div class="product-img-box">
+          <img src="c8.jpg" alt="رولات الكريب">
+        </div>
+        <div class="product-details">
+          <div class="product-title">كيكة الزهور والمخبوزات المزينة</div>
+          <div class="product-price">45 شيكل</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 SWEET & CO. جميع الحقوق محفوظة.</p>
+  </footer>
+
+</body>
+</html>
